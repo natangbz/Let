@@ -16,19 +16,6 @@ cheia na horizontal e **funciona sem internet** depois da primeira abertura.
 > Um app instalável precisa estar num **site com https**. Abrir o `index.html`
 > direto do computador funciona para jogar, mas não aparece a opção de instalar.
 
-## Publicar de graça no GitHub Pages (uns 5 minutos)
-
-1. Crie uma conta em https://github.com (se ainda não tiver).
-2. Clique em **New repository**, dê o nome `cupinzeiro`, marque **Public** e clique em **Create repository**.
-3. Na página do repositório, clique em **uploading an existing file** e arraste
-   **todo o conteúdo desta pasta** (`index.html`, `manifest.webmanifest`, `sw.js` e a pasta `icons`). Clique em **Commit changes**.
-4. Vá em **Settings → Pages**. Em *Branch*, escolha **main** e **/(root)** e clique em **Save**.
-5. Em 1 a 2 minutos o endereço aparece no topo da página, algo como
-   `https://SEU-USUARIO.github.io/cupinzeiro/`. Esse é o link do app.
-
-Outras opções que também funcionam: Netlify Drop (https://app.netlify.com/drop —
-é só arrastar a pasta) ou o servidor do próprio laboratório/UEPB, desde que use https.
-
 ## Instalar nos aparelhos
 
 - **Android (Chrome):** abra o link → toque em **📲 Instalar o app** na tela inicial do jogo
@@ -38,8 +25,7 @@ Outras opções que também funcionam: Netlify Drop (https://app.netlify.com/dro
 - **Computador (Chrome ou Edge):** abra o link → botão **📲 Instalar o app** ou o ícone de
   instalar na barra de endereço.
 
-Depois de instalado, abra o app **uma vez com internet**; a partir daí ele funciona offline
-(bom para a exposição).
+Depois de instalado, abra o app **uma vez com internet**; a partir daí ele funciona offline.
 
 ## Celulares e computadores mais fracos
 
@@ -53,12 +39,6 @@ ajusta a resolução para continuar fluido. Para escolher na mão, toque em
 
 A escolha fica salva no aparelho. Para conferir o desempenho, abra o jogo com
 `#fps` no fim do endereço (ex.: `.../Let/#fps`): aparece um medidor no canto.
-
-## Atualizar o jogo depois
-
-1. Substitua o `index.html` no repositório pela versão nova.
-2. Em `sw.js`, troque `cupinzeiro-v1` por `cupinzeiro-v2` (v3, v4…) e envie também.
-3. Os aparelhos recebem a versão nova na próxima vez que abrirem o app com internet.
 
 ## Licenças
 
