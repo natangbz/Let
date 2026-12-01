@@ -37,7 +37,8 @@ ajusta a resolução para continuar fluido. Para escolher na mão, toque em
 - **Média** — celulares intermediários e notebooks.
 - **Alta** — computadores com boa placa de vídeo (sombras suaves, máximo de detalhes).
 
-A escolha fica salva no aparelho. Para conferir o desempenho, abra o jogo com
+Na opção **Automática** o jogo baixa a resolução sozinho se ficar lento; escolhendo
+um nível na mão, ele nunca muda por conta própria. A escolha fica salva no aparelho. Para conferir o desempenho, abra o jogo com
 `#fps` no fim do endereço (ex.: `.../Let/#fps`): aparece um medidor no canto.
 
 ## Licenças

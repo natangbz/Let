@@ -243,7 +243,7 @@
     padding:5px 14px;border-radius:20px;font-size:13px;color:var(--muted);pointer-events:none;white-space:nowrap}
   /* ---------- Controles de toque (celular/tablet) ---------- */
   #touchCtl{position:absolute;right:22px;bottom:22px;display:flex;gap:18px;align-items:flex-end;z-index:5}
-  body:not(.touch) #touchCtl, #hud.hidden ~ #touchCtl{display:none}
+  body:not(.touch) #touchCtl, #hud.hidden ~ #touchCtl, body.paused #touchCtl{display:none}
   .tbtn{width:138px;height:138px;border-radius:50%;border:3px solid rgba(255,255,255,.55);
     background:radial-gradient(circle at 35% 30%,rgba(90,20,20,.55),rgba(26,3,3,.6));color:#fff;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;
@@ -676,7 +676,7 @@
           <p>Diferenças: <b>cintura fina</b> (pecíolo) e <b>antenas cotoveladas</b>, contra a cintura larga e as antenas em "contas" dos cupins. As formigas-de-correição e algumas poneríneas atacam cupinzeiros em grupo.</p>
         </div></div>
       </div>
-      <div class="row"><button class="btn" id="btnCloseGuide">Voltar ▶</button></div>
+      <div class="row"><button class="btn sec" id="btnGuideMenu">⌂ Menu inicial</button><button class="btn" id="btnCloseGuide">Voltar ao jogo ▶</button></div>
     </div>
   </div>
 
@@ -3609,7 +3609,7 @@ function build3D(Q) {
      volta a melhorar até o limite que já se mostrou estável. Se nem na menor
      resolução der, desliga as sombras. */
   let stageScale = 1;
-  const dyn = { k: Q.kStart, ceil: 1, n: 0, t0: performance.now(), low: 0, good: 0, fps: 0 };
+  const dyn = { k: GFX.pref === 'auto' ? Q.kStart : 1, ceil: 1, n: 0, t0: performance.now(), low: 0, good: 0, fps: 0 };
   function applyPR() {
     const native = (window.devicePixelRatio || 1) * stageScale;            // pixels reais por pixel do jogo
     const pr = clamp(native * dyn.k, .5, Q.maxPR);
@@ -3624,7 +3624,7 @@ function build3D(Q) {
     dyn.n++;
     const el = now - dyn.t0; if (el < 2000) return;
     dyn.fps = dyn.n * 1000 / el; dyn.n = 0; dyn.t0 = now;
-    if (G.screen !== 'play') { dyn.low = dyn.good = 0; return; }
+    if (G.screen !== 'play' || GFX.pref !== 'auto') { dyn.low = dyn.good = 0; return; }   // escolha manual: nada muda sozinho
     if (dyn.fps < Q.fps * .8) {
       dyn.good = 0;
       if (++dyn.low < 2) return;                    // espera 2 medições seguidas (ignora um engasgo isolado)
@@ -4451,7 +4451,24 @@ function openGuide() {
   if (G.screen === 'between') hide('between');
   G.screen = 'guide';
   keys.clear(); mouse.down = false;
+  // na tela inicial o guia é só consulta: sem "Menu inicial" e com "Voltar"
+  const fromGame = G.prevScreen !== 'start';
+  $('btnGuideMenu').classList.toggle('hidden', !fromGame);
+  $('btnGuideMenu').textContent = '⌂ Menu inicial'; delete $('btnGuideMenu').dataset.armed;
+  $('btnCloseGuide').textContent = fromGame ? 'Voltar ao jogo ▶' : 'Voltar ▶';
   show('guide');
+}
+/** Sai da partida e volta à tela inicial (pede confirmação com um 2º toque) */
+function goToMenu() {
+  const b = $('btnGuideMenu');
+  if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Sair da partida? Toque de novo'; return; }
+  delete b.dataset.armed;
+  hide('guide'); hide('between'); hide('troph');
+  if (G.tut) { G.tut = null; hide('tut'); $('tutHand').classList.add('hidden'); $('tutRing').classList.add('hidden'); }
+  keys.clear(); mouse.down = false;
+  resetGame(); G.tut = null; G.screen = 'start';
+  hide('hud'); hide('hint'); show('start');
+  document.getElementById('toast').classList.remove('show');
 }
 function closeGuide() {
   hide('guide');
@@ -4581,6 +4598,7 @@ $('btnPause').addEventListener('click', toggleGuide);
 $('btnSwitch').addEventListener('click', switchSoldier);
 $('btnPhrag').addEventListener('click', togglePhragmosis);
 $('btnCam').addEventListener('click', toggleCam);
+$('btnGuideMenu').addEventListener('click', goToMenu);
 /* ---------- Controles de toque ----------
    Aparecem só em telas de toque e durante a partida. Respondem no instante
    do toque (pointerdown) e não deixam o toque "vazar" para o chão. */
@@ -4936,6 +4954,7 @@ function loop(now) {
   update(dt);
   if (R3) { if (G.screen !== 'guide') R3.render(dt); }    // com o Guia aberto o jogo está parado atrás dele
   else render();
+  document.body.classList.toggle('paused', G.screen !== 'play');
   drawTutPointer();
   if (R3 && G.screen === 'guide') { try { R3.renderGuide(dt); } catch (err) { console.warn('Guia 3D indisponível', err); R3.renderGuide = () => {}; } }
   Music.setLevel(G.screen === 'play' ? 1 : 0.6);   // mais baixa nos menus e pausas
