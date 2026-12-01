@@ -41,6 +41,19 @@ Outras opções que também funcionam: Netlify Drop (https://app.netlify.com/dro
 Depois de instalado, abra o app **uma vez com internet**; a partir daí ele funciona offline
 (bom para a exposição).
 
+## Celulares e computadores mais fracos
+
+O jogo escolhe sozinho a qualidade gráfica pelo aparelho e, durante a partida,
+ajusta a resolução para continuar fluido. Para escolher na mão, toque em
+**⚙️ Gráficos** no canto da tela inicial:
+
+- **Leve** — para celulares simples e computadores antigos (sem sombras, 30 quadros por segundo).
+- **Média** — celulares intermediários e notebooks.
+- **Alta** — computadores com boa placa de vídeo (sombras suaves, máximo de detalhes).
+
+A escolha fica salva no aparelho. Para conferir o desempenho, abra o jogo com
+`#fps` no fim do endereço (ex.: `.../Let/#fps`): aparece um medidor no canto.
+
 ## Atualizar o jogo depois
 
 1. Substitua o `index.html` no repositório pela versão nova.

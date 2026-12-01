@@ -1,6 +1,6 @@
 /* Service worker do Guardiões do Cupinzeiro: guarda o app no aparelho
    para funcionar sem internet. Para publicar uma versão nova, mude VERSAO. */
-const VERSAO = 'cupinzeiro-v1';
+const VERSAO = 'cupinzeiro-v2';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
