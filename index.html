@@ -4790,17 +4790,32 @@ refreshTutBadge();
 const isStandalone = () => (window.matchMedia && matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches) || navigator.standalone === true;
 let installEvt = null;
 const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isAndroid = /android/i.test(navigator.userAgent);
+const APK_URL = 'guardioes-do-cupinzeiro.apk';                 // app Android nativo (abre sem navegador)
 function refreshInstallBtn() {
-  const can = location.protocol !== 'file:' && !isStandalone() && (installEvt || isIOS);
+  const can = location.protocol !== 'file:' && !isStandalone() && (isAndroid || installEvt || isIOS);
   $('btnInstall').classList.toggle('hidden', !(can && G.screen === 'start'));
+  if (isAndroid) $('btnInstall').textContent = '📲 Baixar o app Android';
 }
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; refreshInstallBtn(); });
 window.addEventListener('appinstalled', () => { installEvt = null; refreshInstallBtn(); toast('🎉 App instalado! Procure o ícone do cupim na sua tela.', 5); });
 $('btnInstall').addEventListener('click', async () => {
+  if (isAndroid) { show('installHelp'); return; }                 // Android: app nativo (.apk)
   if (installEvt) { installEvt.prompt(); try { await installEvt.userChoice; } catch (_) { /* ignora */ } installEvt = null; refreshInstallBtn(); }
   else if (isIOS) show('installHelp');
 });
 $('btnInstallOk').addEventListener('click', () => hide('installHelp'));
+if (isAndroid) {
+  const hp = document.querySelector('#installHelp .panel');
+  hp.innerHTML = `<h2>📲 App para Android</h2>
+    <ol>
+      <li>Toque em <b>Baixar o app</b> abaixo.</li>
+      <li>Abra o arquivo baixado (<b>guardioes-do-cupinzeiro.apk</b>). Se o celular pedir, permita <b>instalar apps desta fonte</b>.</li>
+      <li>Toque em <b>Instalar</b>. O ícone do cupim aparece na sua tela e o jogo abre em tela cheia, sem navegador e sem internet.</li>
+    </ol>
+    <div class="row" style="margin-top:12px"><a class="btn" href="${APK_URL}" download style="text-decoration:none">⬇️ Baixar o app</a><button class="btn sec" id="btnInstallOk2">Fechar</button></div>`;
+  hp.addEventListener('click', e => { if (e.target.id === 'btnInstallOk2') hide('installHelp'); });
+}
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(err => console.warn('Offline indisponível', err)));
 }

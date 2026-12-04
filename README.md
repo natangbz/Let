@@ -12,6 +12,8 @@ cheia na horizontal e **funciona sem internet** depois da primeira abertura.
 | `manifest.webmanifest` | Nome, ícone, cores e modo tela cheia do app |
 | `sw.js` | Guarda o app no aparelho para funcionar offline |
 | `icons/` | Ícones do app (soldado mandibulado) |
+| `guardioes-do-cupinzeiro.apk` | App Android nativo, pronto para instalar |
+| `android/` | Código do app Android (gera o `.apk`) |
 
 > Um app instalável precisa estar num **site com https**. Abrir o `index.html`
 > direto do computador funciona para jogar, mas não aparece a opção de instalar.
@@ -31,8 +33,11 @@ Outras opções que também funcionam: Netlify Drop (https://app.netlify.com/dro
 
 ## Instalar nos aparelhos
 
-- **Android (Chrome):** abra o link → toque em **📲 Instalar o app** na tela inicial do jogo
-  (ou menu ⋮ → *Instalar aplicativo*).
+- **Android — app nativo (recomendado):** abra o link → toque em **📲 Baixar o app Android**
+  → **Baixar o app**. Abra o arquivo `guardioes-do-cupinzeiro.apk`, permita *instalar apps
+  desta fonte* se o celular pedir e toque em **Instalar**. Ele abre como app de verdade (sem
+  barra do navegador) e já vem com o jogo inteiro dentro: **funciona sem internet desde o
+  primeiro uso**. Link direto: <https://natangbz.github.io/Let/guardioes-do-cupinzeiro.apk>
 - **iPhone / iPad (Safari):** abra o link → toque em **📲 Instalar o app** e siga o passo a
   passo (Compartilhar → *Adicionar à Tela de Início*).
 - **Computador (Chrome ou Edge):** abra o link → botão **📲 Instalar o app** ou o ícone de
@@ -60,6 +65,26 @@ um nível na mão, ele nunca muda por conta própria. A escolha fica salva no ap
 1. Substitua o `index.html` no repositório pela versão nova.
 2. Em `sw.js`, troque `cupinzeiro-v1` por `cupinzeiro-v2` (v3, v4…) e envie também.
 3. Os aparelhos recebem a versão nova na próxima vez que abrirem o app com internet.
+
+## App Android nativo (pasta `android/`)
+
+O `guardioes-do-cupinzeiro.apk` é um app Android próprio (Android 7 ou mais novo) que
+carrega o jogo de dentro do aparelho, em tela cheia e na horizontal. O botão **voltar** do
+celular pausa o jogo e abre o Guia; na tela inicial, sai do app.
+
+Para gerar um APK novo depois de mudar o `index.html` (precisa do Android SDK e do Gradle):
+
+```bash
+cd android
+python3 preparar_jogo.py
+gradle assembleRelease
+```
+
+O APK sai em `android/app/build/outputs/apk/release/app-release.apk`. A assinatura usa a
+chave `cupinzeiro-release.jks` (arquivo `android/chave.properties` aponta para ela). **A chave
+não fica no GitHub**: guarde-a bem, porque só APKs assinados com ela conseguem atualizar o
+app já instalado nos celulares. Aumente `versionCode` em `android/app/build.gradle` a cada
+versão nova.
 
 ## Licenças
 

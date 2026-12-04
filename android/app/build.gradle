@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Assinatura: lida de android/chave.properties (fora do git). Sem ela, gera só a versão de teste (debug).
+def chaveProps = new Properties()
+def chaveFile = rootProject.file('chave.properties')
+if (chaveFile.exists()) chaveFile.withInputStream { chaveProps.load(it) }
+
+android {
+    namespace 'io.github.natangbz.cupinzeiro'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'io.github.natangbz.cupinzeiro'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        if (chaveFile.exists()) {
+            release {
+                storeFile rootProject.file(chaveProps['storeFile'])
+                storePassword chaveProps['storePassword']
+                keyAlias chaveProps['keyAlias']
+                keyPassword chaveProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (chaveFile.exists()) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // O jogo (index.html do site, sem as partes de PWA) é gerado por preparar_jogo.py
+    sourceSets { main { assets.srcDirs = ['build/jogo'] } }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tela cheia, sem barra de título; fundo cor de terra enquanto o jogo carrega -->
+    <style name="Tema" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/terra</item>
+        <item name="android:statusBarColor">@color/terra</item>
+        <item name="android:navigationBarColor">@color/terra</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="28" xmlns:tools="http://schemas.android.com/tools">shortEdges</item>
+    </style>
+    <color name="terra">#1C120A</color>
+    <color name="icone_fundo">#3A2716</color>
+</resources>
